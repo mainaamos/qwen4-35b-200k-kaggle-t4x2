@@ -176,6 +176,13 @@ subprocess.run(["pkill", "-f", "cloudflared tunnel"])
 
 ## Troubleshooting
 
+**`TypeError: %d format: a real number is required, not str` in cell 4.** A `CFG` value was
+edited as a string (`BATCH = "512"`, `UBATCH = "128"`, or `RACE_ALL = "False"` — the last is
+*silently truthy* and would start a 12-minute race). Cell 1 now coerces and validates every
+numeric knob and prints the normalised config, so you get
+`CFG['BATCH'] must be a number, got 'lots'` instead. Cell 4 also no longer applies `%d` to
+config values.
+
 **`tar: /tmp/llama: Cannot open: No such file or directory` (or a `CalledProcessError`
 from cell 2).** Fixed in the current notebook: cell 1 creates `/tmp/llama` and
 `/tmp/llama/llama-b12977` up front, and cell 2 re-creates them defensively before extracting
