@@ -1,0 +1,6 @@
+# never commit artefacts from a run
+*.log
+endpoint.txt
+winner.json
+bridge.json
+~/.kb.json
