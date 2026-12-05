@@ -176,6 +176,14 @@ subprocess.run(["pkill", "-f", "cloudflared tunnel"])
 
 ## Troubleshooting
 
+**`tar: /tmp/llama: Cannot open: No such file or directory` (or a `CalledProcessError`
+from cell 2).** Fixed in the current notebook: cell 1 creates `/tmp/llama` and
+`/tmp/llama/llama-b12977` up front, and cell 2 re-creates them defensively before extracting
+(`tar -C` refuses a directory that does not exist) and raises a readable message instead of a
+bare `CalledProcessError`. If you are on an older copy, either pull the latest notebook or add
+`os.makedirs(CFG["LLAMA_DIR"], exist_ok=True)` before the extraction loop. Note this error used
+to be masked on a machine where `/tmp/llama` already existed from a previous run.
+
 **The tunnel URL stops working (`530`).** A Cloudflare Quick Tunnel dies when its stdout pipe
 fills, because nobody drained it. The notebook pumps it on a daemon thread for the whole
 session, retries provisioning, and cell 8 reopens it if the process dies (the URL changes —
