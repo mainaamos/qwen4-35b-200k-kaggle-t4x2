@@ -156,7 +156,7 @@ proof ~8 min.
 | Knob | Default | Notes |
 |---|---|---|
 | `CTX` | `204800` | 200K. Each full-attention layer's f16 KV is ~0.24 GB |
-| `KV_TYPE` / `MTP` / `BATCH` / `UBATCH` | `f16` / `2` / `512` / `128` | the pinned winner |
+| `KV_TYPE` / `MTP_DEPTH` / `BATCH` / `UBATCH` | `f16` / `2` / `512` / `128` | the pinned winner |
 | `RACE_ALL` | `False` | `True` re-benchmarks 4 configs (~12 min) |
 | `RUN_PROOF` | `True` | cell 5's 200K needle test (~8 min) |
 | `USE_VISION` | `False` | `True` adds image input for ~0.9 GB VRAM |
@@ -175,6 +175,11 @@ subprocess.run(["pkill", "-f", "cloudflared tunnel"])
 ---
 
 ## Troubleshooting
+
+**`ValueError: invalid literal for int() with base 10: '/tmp/models/MTP/...gguf'`.** Name
+collision, fixed: the draft depth is `CFG["MTP_DEPTH"]` (`0` = off) and the MTP model *file*
+is `CFG["MTP_FILE"]`, set by cell 3. Previously both were `CFG["MTP"]`, so cell 3 silently
+overwrote the integer with a path and cell 4 crashed.
 
 **`TypeError: %d format: a real number is required, not str` in cell 4.** A `CFG` value was
 edited as a string (`BATCH = "512"`, `UBATCH = "128"`, or `RACE_ALL = "False"` — the last is
