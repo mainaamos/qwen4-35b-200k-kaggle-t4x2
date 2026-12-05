@@ -93,7 +93,8 @@ wall       = 7.1 min
 answer     = '7413'        # needle placed 180K tokens back
 ```
 
-Cell 5 takes ~8 min. Set `RUN_PROOF = False` to skip it; the pinned config was already
+Cell 5 is **off by default** (`RUN_PROOF = False`) so the endpoint comes up in ~15 min.
+Set it `True` to re-run the proof (~8 min); the pinned config was already
 validated with exactly that test.
 
 ---
@@ -158,7 +159,7 @@ proof ~8 min.
 | `CTX` | `204800` | 200K. Each full-attention layer's f16 KV is ~0.24 GB |
 | `KV_TYPE` / `MTP_DEPTH` / `BATCH` / `UBATCH` | `f16` / `2` / `512` / `128` | the pinned winner |
 | `RACE_ALL` | `False` | `True` re-benchmarks 4 configs (~12 min) |
-| `RUN_PROOF` | `True` | cell 5's 200K needle test (~8 min) |
+| `RUN_PROOF` | `False` | cell 5's 200K needle test (~8 min) — off by default |
 | `USE_VISION` | `False` | `True` adds image input for ~0.9 GB VRAM |
 | `USE_TUNNEL` | `True` | `False` = localhost only |
 | `LLAMA_TAG` | `b12977` | nightly that understands `qwen4_moe` |
@@ -203,7 +204,7 @@ cell 8 prints the new one). A 530 on **every** URL, bridge included, means the K
 itself ended: check `kernels status`, and note Kaggle may also reclaim an idle GPU notebook.
 
 **It looks stuck after the race.** It isn't: cell 5 pre-fills 200K tokens (~8 min), then cell 6
-opens the tunnel. Set `RUN_PROOF = False` to skip straight to the endpoint. Both cells print
+opens the tunnel. `RUN_PROOF` is off by default now, so this only happens if you enabled it. Both cells print
 progress and neither can hang — the tunnel has a timeout and falls back to localhost.
 
 ---
